@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EE;
+  --warm-white: #FFFBF5;
+  --sand: #E8DCCF;
+  --clay: #C9A882;
+  --terracotta: #B5714A;
+  --deep: #4A2E1A;
+  --sage: #8A9E85;
+  --dusty-rose: #C9908A;
+  --gold: #C4962A;
+  --plum: #7A4E6E;
+  --soft-text: #7A5C42;
+  --border: #E0D0BC;
+  --meal-bg: #FFFAF0;
+  --meal-border: #E8D5A0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--deep); min-height: 100vh; }
+
+/* ── HEADER ── */
+.header {
+  background: var(--deep);
+  padding: 32px 44px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem; font-weight: 300; color: var(--cream); letter-spacing: .02em;
+}
+.header-left p { font-size: .72rem; color: var(--clay); letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
+.date-badge { text-align: right; }
+.date-badge .dlabel { font-size: .7rem; color: var(--clay); text-transform: uppercase; letter-spacing: .1em; }
+.date-badge .dnum { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; color: var(--cream); font-weight: 300; line-height: 1.05; }
+.date-badge .dmonth { font-size: .8rem; color: var(--clay); }
+
+/* ── WEEK STRIP ── */
+.week-strip {
+  background: var(--deep);
+  padding: 0 44px 20px;
+  display: flex; gap: 7px;
+  border-bottom: 3px solid var(--terracotta);
+}
+.day-pill {
+  flex: 1; padding: 10px 6px; border-radius: 11px;
+  text-align: center; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,.1); transition: all .22s; user-select: none;
+}
+.day-pill:hover { border-color: var(--clay); }
+.day-pill.active { background: var(--terracotta); border-color: var(--terracotta); }
+.day-pill.todaymark { border-color: var(--gold) !important; }
+.dp-name { font-size: .6rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.45); }
+.day-pill.active .dp-name, .day-pill.todaymark .dp-name { color: rgba(255,255,255,.9); }
+.dp-num { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: rgba(255,255,255,.55); line-height: 1.25; }
+.day-pill.active .dp-num { color: white; }
+.day-pill.todaymark .dp-num { color: var(--gold); }
+.dp-dots { display: flex; gap: 2px; justify-content: center; margin-top: 4px; min-height: 6px; }
+.dpip { width: 5px; height: 5px; border-radius: 50%; }
+
+/* ── DAY BANNER ── */
+.day-banner {
+  margin: 16px 44px 0;
+  background: linear-gradient(135deg, #FFF9EC, #FFF4F0);
+  border: 1px solid var(--meal-border);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 12px; padding: 12px 18px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.banner-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; color: var(--deep); margin-right: 4px; }
+.spill { font-size: .7rem; padding: 3px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px; }
+.sp-prayer { background: #FDF3DC; color: #7A5400; }
+.sp-hair   { background: #F4EEF8; color: #5A3A78; }
+.sp-laundry{ background: #E9F0F8; color: #2A4A7A; }
+.sp-food   { background: #FFF0E0; color: #8A4A00; }
+.sp-family { background: #FEF0F8; color: #7A2A5A; }
+.sp-charity{ background: #F0FFF4; color: #1A6A3A; }
+.sp-self   { background: #FFF0F8; color: #8A2A68; }
+
+/* ── CONTAINER ── */
+.container { padding: 24px 44px 44px; max-width: 1420px; margin: 0 auto; }
+
+/* ── KPI STRIP ── */
+.kpi-strip { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 24px; }
+.kpi {
+  background: var(--warm-white); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 18px; position: relative; overflow: hidden;
+}
+.kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.kpi.pump::before   { background: var(--dusty-rose); }
+.kpi.baby::before   { background: var(--sage); }
+.kpi.work::before   { background: var(--terracotta); }
+.kpi.prayer::before { background: var(--gold); }
+.kpi.sleep::before  { background: var(--plum); }
+.kpi-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft-text); margin-bottom: 5px; }
+.kpi-value { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: var(--deep); font-weight: 600; }
+.kpi-sub   { font-size: .71rem; color: var(--soft-text); margin-top: 2px; }
+
+/* ── MAIN GRID ── */
+.main-grid { display: grid; grid-template-columns: 1fr 348px; gap: 24px; }
+
+/* ── CARD ── */
+.card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.card-header {
+  padding: 18px 26px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.card-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; color: var(--deep); }
+.cdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── TABS ── */
+.tab-bar { display: flex; gap: 5px; padding: 16px 24px 0; }
+.tab-btn {
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  font-size: .74rem; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; color: var(--soft-text); transition: all .2s;
+}
+.tab-btn.active { background: var(--deep); color: var(--cream); border-color: var(--deep); }
+.spanel { display: none; }
+.spanel.active { display: block; }
+
+/* ── SCHEDULE TABLE ── */
+.sched-body { padding: 8px 0; }
+.trow { display: grid; grid-template-columns: 74px 1fr; border-bottom: 1px solid var(--border); }
+.trow:last-child { border-bottom: none; }
+.tcol {
+  padding: 13px 16px; font-size: .7rem; color: var(--soft-text);
+  letter-spacing: .06em; font-weight: 500;
+  border-right: 1px solid var(--border);
+  display: flex; align-items: flex-start; padding-top: 15px; flex-shrink: 0;
+}
+.bcol { padding: 10px 16px; display: flex; flex-direction: column; gap: 5px; }
+
+/* ── BLOCK ITEM ── */
+.bl {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6px 11px; border-radius: 9px;
+  font-size: .82rem; line-height: 1.4;
+}
+.bl .ico { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.bl .txt { flex: 1; }
+.bl .tag {
+  font-size: .62rem; padding: 2px 8px; border-radius: 20px;
+  font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+  flex-shrink: 0; margin-top: 2px; white-space: nowrap;
+}
+
+/* Category colours */
+.cat-prayer { background: #FDF5DC; color: #7A5400; }
+.cat-self   { background: #F5EFF8; color: #5E3A80; }
+.cat-pump   { background: #FFF0F0; color: #8A3040; }
+.cat-work   { background: #FFF2EB; color: #8A4020; }
+.cat-baby   { background: #EDF4EE; color: #2E6640; }
+.cat-nap    { background: #E8F4FC; color: #1A4E78; }
+.cat-home   { background: #EDF0F8; color: #2A3E78; }
+.cat-family { background: #FDF0F8; color: #7A2A5A; }
+
+/* ── MEAL BLOCK ── */
+.mblock {
+  background: var(--meal-bg); border: 1px solid var(--meal-border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px; padding: 10px 13px; margin-top: 3px;
+}
+.mtitle {
+  font-size: .72rem; font-weight: 600; color: var(--terracotta);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 5px; display: flex; align-items: center; gap: 5px;
+}
+.mitems { font-size: .8rem; color: var(--deep); line-height: 1.7; }
+.mitems strong { font-weight: 600; color: var(--deep); }
+.mwhy { font-size: .71rem; color: var(--soft-text); margin-top: 5px; font-style: italic; border-top: 1px solid var(--meal-border); padding-top: 5px; }
+
+/* ── SPECIAL ROWS ── */
+.nap-row   { background: #F2F8FF !important; }
+.nap-row .tcol { color: #1A4E78 !important; font-weight: 700 !important; }
+.sleep-row { background: #F8F2FC !important; }
+.sleep-row .tcol { color: var(--plum) !important; font-weight: 700 !important; }
+
+/* ── RIGHT COLUMN ── */
+.right-col { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── PUMP TRACKER ── */
+.pump-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 18px 18px 8px; }
+.psess {
+  border: 1.5px solid var(--border); border-radius: 11px;
+  padding: 12px 13px; cursor: pointer; transition: all .2s; user-select: none;
+}
+.psess:hover { border-color: var(--dusty-rose); }
+.psess.done  { border-color: var(--dusty-rose); background: #FFF2F2; }
+.ps-n { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft-text); }
+.ps-t { font-size: .88rem; font-weight: 600; color: var(--deep); margin: 3px 0; }
+.ps-m { font-size: .71rem; color: var(--soft-text); }
+.ps-ck {
+  width: 20px; height: 20px; border: 1.5px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin-top: 9px; font-size: .68rem; color: transparent; transition: all .2s;
+}
+.psess.done .ps-ck { background: var(--dusty-rose); border-color: var(--dusty-rose); color: white; }
+.pump-total {
+  margin: 4px 18px 18px;
+  background: var(--deep); border-radius: 11px;
+  padding: 10px 15px; display: flex; justify-content: space-between; align-items: center;
+}
+.pump-total span { font-size: .74rem; color: var(--clay); }
+.pump-total strong { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--cream); }
+
+/* ── HABITS ── */
+.habits-body { padding: 14px 20px; }
+.habit {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none;
+}
+.habit:last-child { border-bottom: none; }
+.hck {
+  width: 22px; height: 22px; border: 1.5px solid var(--border);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; color: transparent; flex-shrink: 0; transition: all .2s;
+}
+.habit.done .hck   { background: var(--sage); border-color: var(--sage); color: white; }
+.habit.done .htxt  { text-decoration: line-through; color: var(--soft-text); }
+.htxt { font-size: .82rem; flex: 1; }
+.hico { font-size: .95rem; }
+
+/* ── SUPPLY BOX ── */
+.supply-box { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.sday {
+  border-radius: 11px; padding: 11px 13px;
+  background: linear-gradient(135deg, #FFF8EA, #FFF4F0);
+  border: 1px solid #EEDDAA;
+}
+.sday h4 { font-size: .74rem; font-weight: 600; color: var(--terracotta); margin-bottom: 6px; display: flex; gap: 5px; align-items: center; }
+.sday .ml { font-size: .75rem; color: var(--deep); padding: 2px 0; line-height: 1.5; }
+.sday .ml span { font-weight: 600; }
+.sday .mw { font-size: .69rem; color: var(--soft-text); font-style: italic; margin-top: 4px; border-top: 1px dashed #DCC88A; padding-top: 4px; }
+
+/* ── AUTOMATION TIP ── */
+.auto-tip {
+  background: linear-gradient(135deg, #EDF4EE, #E9F0F8);
+  border: 1px solid #C8D8C5; border-radius: 12px; padding: 15px 17px;
+}
+.auto-tip h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--deep); margin-bottom: 8px; }
+.auto-tip li { font-size: .76rem; color: var(--soft-text); padding: 3px 0; list-style: none; display: flex; gap: 6px; }
+.auto-tip li::before { content: '⚡'; }
+
+/* ── WEEKLY SECTION ── */
+.weekly-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 16px; padding: 20px; }
+.wblock h4 { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft-text); margin-bottom: 7px; }
+.wblock div { font-size: .81rem; line-height: 2; }
+
+/* ── YAHYA MEAL PLAN ── */
+.yahya-section { margin-top: 24px; }
+.yahya-section .card-header { background: linear-gradient(135deg, #EDF4EE, #FFF9EC); }
+.yahya-intro {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+}
+.yinfo {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 11px; padding: 12px 14px;
+}
+.yinfo-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft-text); margin-bottom: 4px; }
+.yinfo-value { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--deep); }
+.yinfo-sub { font-size: .71rem; color: var(--soft-text); margin-top: 2px; }
+.week-meal-grid {
+  display: grid; grid-template-columns: 80px repeat(7,1fr);
+  border-bottom: 1px solid var(--border);
+}
+.wm-header-col {
+  padding: 10px 8px; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: .64rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--soft-text); display: flex; align-items: center; justify-content: center;
+  font-weight: 500; background: var(--cream);
+}
+.wm-day-header {
+  padding: 10px 8px; text-align: center;
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--deep);
+}
+.wm-day-header:last-child { border-right: none; }
+.wm-day-name { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: var(--clay); }
+.wm-day-num  { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); font-weight: 300; line-height: 1.2; }
+.wm-meal-label {
+  padding: 10px 10px; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px;
+  background: var(--cream);
+}
+.wm-meal-label:last-child { border-bottom: none; }
+.wm-meal-icon { font-size: 1.1rem; }
+.wm-meal-name { font-size: .65rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--soft-text); }
+.wm-meal-time { font-size: .62rem; color: var(--clay); }
+.wm-cell {
+  padding: 9px 8px; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border); vertical-align: top;
+  font-size: .74rem; color: var(--deep); line-height: 1.45;
+}
+.wm-cell:last-child { border-right: none; }
+.wm-row-last .wm-cell, .wm-row-last .wm-meal-label { border-bottom: none; }
+.wm-main { font-weight: 600; color: var(--terracotta); display: block; margin-bottom: 2px; }
+.wm-detail { color: var(--soft-text); font-size: .69rem; }
+.iron-badge {
+  display: inline-block; font-size: .58rem; background: #FFF0E0;
+  color: #8A4A00; padding: 1px 5px; border-radius: 8px; margin-top: 3px;
+  font-weight: 600;
+}
+/* Meal row bg tints */
+.wm-breakfast .wm-cell { background: #FFFDF5; }
+.wm-lunch     .wm-cell { background: #F5FBF5; }
+.wm-dinner    .wm-cell { background: #F5F0FF; }
+.wm-breakfast .wm-meal-label { background: #FFFDF5; }
+.wm-lunch     .wm-meal-label { background: #F5FBF5; }
+.wm-dinner    .wm-meal-label { background: #F5F0FF; }
+
+.yahya-tips {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+  padding: 18px 24px;
+}
+.ytip {
+  border-radius: 11px; padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+.ytip.green { background: #F2FAF2; border-color: #C0DCC0; }
+.ytip.amber { background: #FFF8EC; border-color: #E8D5A0; }
+.ytip.red   { background: #FFF2F2; border-color: #E8C0C0; }
+.ytip.blue  { background: #F2F6FF; border-color: #C0CEE8; }
+.ytip h4 { font-size: .72rem; font-weight: 600; margin-bottom: 7px; }
+.ytip.green h4 { color: #2A6A2A; }
+.ytip.amber h4 { color: #8A5A00; }
+.ytip.red   h4 { color: #8A2A2A; }
+.ytip.blue  h4 { color: #2A3A8A; }
+.ytip li { font-size: .73rem; color: var(--deep); padding: 2px 0; list-style: none; display: flex; gap: 6px; line-height: 1.4; }
+.ytip.green li::before { content: '✓'; color: #3A8A3A; font-weight: 700; }
+.ytip.amber li::before { content: '→'; color: #8A6A00; }
+.ytip.red   li::before { content: '✗'; color: #8A2A2A; font-weight: 700; }
+.ytip.blue  li::before { content: '·'; color: #4A5AAA; font-weight: 700; }
+
+/* ── FOOTER ── */
+.footer { text-align: center; padding: 30px 0 22px; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--clay); }
+
+@media (max-width: 900px) {
+  .container, .header, .week-strip, .day-banner { padding-left: 16px; padding-right: 16px; }
+  .main-grid { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>My Life OS</h1>
+    <p>Your daily command centre</p>
+  </div>
+  <div class="date-badge">
+    <div class="dlabel" id="hdr-day">Sunday</div>
+    <div class="dnum"  id="hdr-num">5</div>
+    <div class="dmonth" id="hdr-month">April 2026</div>
+  </div>
+</div>
+
+<!-- WEEK STRIP -->
+<div class="week-strip" id="week-strip"></div>
+
+<!-- DAY BANNER -->
+<div class="day-banner" id="day-banner"></div>
+
+<div class="container">
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi pump"><div class="kpi-label">Milk Target</div><div class="kpi-value">800ml</div><div class="kpi-sub">5 × 160ml sessions</div></div>
+    <div class="kpi baby"><div class="kpi-label">Yahya's Meals</div><div class="kpi-value">3 / day</div><div class="kpi-sub">Iron-rich · nutrient-dense</div></div>
+    <div class="kpi work"><div class="kpi-label">Work Hours</div><div class="kpi-value">6–1 / 7–2</div><div class="kpi-sub">Deep focus + Claude auto</div></div>
+    <div class="kpi prayer"><div class="kpi-label">Prayers</div><div class="kpi-value">5 / day</div><div class="kpi-sub">+ daily Quran</div></div>
+    <div class="kpi sleep"><div class="kpi-label">Bedtime</div><div class="kpi-value">10 PM</div><div class="kpi-sub">Non-negotiable always</div></div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT: SCHEDULE -->
+    <div>
+      <div class="card">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="showSched('early',this)">Early Shift (6–1)</button>
+          <button class="tab-btn" onclick="showSched('late',this)">Late Shift (7–2)</button>
+        </div>
+
+        <!-- ═══ EARLY SHIFT ═══ -->
+        <div id="sched-early" class="spanel active">
+          <div class="sched-body">
+
+            <div class="trow">
+              <div class="tcol">4:15</div>
+              <div class="bcol">
+                <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Wake up · Fajr prayer · 5–10 min Quran (even 3 verses — consistency over quantity)</span><span class="tag cat-prayer">Prayer</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">4:45</div>
+              <div class="bcol">
+                <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #1</strong> — target 160ml · take vitamins with a full glass of water</span><span class="tag cat-pump">Pump 1/5</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">5:15</div>
+              <div class="bcol">
+                <div class="bl cat-self"><span class="ico">🚿</span><span class="txt">Shower · skincare · get dressed and looking great before the day starts</span><span class="tag cat-self">Grooming</span></div>
+                <div class="mblock">
+                  <div class="mtitle">🍳 Breakfast — Milk Boost + Sustained Energy</div>
+                  <div class="mitems">
+                    <strong>Option A (ideal):</strong> Overnight oats + flaxseed + chia + almond milk · 2 boiled eggs · 5–6 medjool dates · large glass of water<br>
+                    <strong>Option B:</strong> Scrambled eggs on whole grain toast + baby spinach · handful of walnuts · glass of full-fat milk<br>
+                    <strong>Option C (quick):</strong> Greek yogurt + oats + honey + banana · boiled egg on the side
+                  </div>
+                  <div class="mwhy">↳ Oats + flaxseed are the #1 galactagogue. Eat them every single morning. Dates replenish iron fast. Never leave without eating.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">6:00</div>
+              <div class="bcol">
+                <div class="bl cat-work"><span class="ico">💻</span><span class="txt"><strong>Office — Deep work block</strong> · focus design tasks + Claude automations. Nobody's there yet. This is your golden 2 hours.</span><span class="tag cat-work">Work</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">8:00</div>
+              <div class="bcol">
+                <div class="bl cat-work"><span class="ico">🚗</span><span class="txt">Leave office — commute home to feed Yahya (~1 hour drive)</span><span class="tag cat-work">Commute</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">9:00</div>
+              <div class="bcol">
+                <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Home — feed Yahya · cuddles · check in with in-laws</span><span class="tag cat-baby">Baby</span></div>
+                <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #2</strong> — target 160ml while at home (multitask with baby nearby)</span><span class="tag cat-pump">Pump 2/5</span></div>
+                <div class="mblock">
+                  <div class="mtitle">🥤 Mid-Morning Snack — Critical for supply</div>
+                  <div class="mitems">
+                    Full-fat Greek yogurt + mixed berries + 1 tbsp honey · OR · banana + 2 tbsp almond/peanut butter<br>
+                    + a large glass of water or warm fenugreek tea
+                  </div>
+                  <div class="mwhy">↳ You must eat every 3hrs to protect milk output. Skipping this = noticeably lower supply by afternoon.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">9:45</div>
+              <div class="bcol">
+                <div class="bl cat-work"><span class="ico">🚗</span><span class="txt">Leave home — commute back to office (~1 hour). Drink water in the car.</span><span class="tag cat-work">Commute</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">10:45</div>
+              <div class="bcol">
+                <div class="bl cat-work"><span class="ico">💻</span><span class="txt">Back at office — meetings, Figma reviews, feedback, async handoffs</span><span class="tag cat-work">Work</span></div>
+                <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Dhuhr prayer at office prayer room</span><span class="tag cat-prayer">Prayer</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">12:00</div>
+              <div class="bcol">
+                <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #3</strong> — target 160ml · set a recurring calendar block at the office</span><span class="tag cat-pump">Pump 3/5</span></div>
+                <div class="mblock">
+                  <div class="mtitle">🥗 Lunch — Iron-Rich Power Bowl</div>
+                  <div class="mitems">
+                    <strong>Bowl base (build night before):</strong> Brown rice or quinoa · grilled chicken or salmon (2–3×/wk) or red lentils · roasted spinach + beetroot + chickpeas · tahini dressing or lemon olive oil<br>
+                    <strong>Alt:</strong> Lentil soup + whole grain pita + hummus + handful of pumpkin seeds<br>
+                    <strong>Always add:</strong> A vitamin C source (orange wedge, tomatoes) to absorb plant iron × 3
+                  </div>
+                  <div class="mwhy">↳ This is your most important meal for supply. Iron + protein + complex carbs = energy through the afternoon without crashing.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">1:00</div>
+              <div class="bcol">
+                <div class="bl cat-work"><span class="ico">🏠</span><span class="txt">Leave office — final commute home for the day</span><span class="tag cat-work">Off</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">1:30</div>
+              <div class="bcol">
+                <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Asr prayer at home</span><span class="tag cat-prayer">Prayer</span></div>
+                <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Yahya playtime — tummy time, sensory play, reading, full eye contact. Be fully present.</span><span class="tag cat-baby">Baby</span></div>
+              </div>
+            </div>
+
+            <div class="trow nap-row">
+              <div class="tcol">2:00</div>
+              <div class="bcol">
+                <div class="bl cat-nap"><span class="ico">😴</span><span class="txt"><strong>YAHYA AFTERNOON NAP — 2:00–3:30pm.</strong> Wind-down routine → dark room → white noise. Protect this window every day.</span><span class="tag cat-nap">Nap 2–3:30</span></div>
+                <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #4</strong> — 160ml · do this first once he settles</span><span class="tag cat-pump">Pump 4/5</span></div>
+                <div class="bl cat-work"><span class="ico">💻</span><span class="txt"><strong>Your 30-min focus work</strong> — deepest tasks, use Claude to draft / annotate / automate. Then stop and rest.</span><span class="tag cat-work">Work</span></div>
+                <div class="mblock">
+                  <div class="mtitle">🫐 Afternoon Snack — Sustain & Supply</div>
+                  <div class="mitems">
+                    Avocado on sourdough + pumpkin seeds + sprinkle of sesame<br>
+                    OR: 5–6 dates + small handful of walnuts + almonds + 1 cup warm fenugreek or fennel tea
+                  </div>
+                  <div class="mwhy">↳ Fenugreek tea is clinically linked to increased milk volume. 1–2 cups daily makes a real difference — make it a ritual.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">3:30</div>
+              <div class="bcol">
+                <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Yahya wakes — feed, then get him in the pram</span><span class="tag cat-baby">Baby</span></div>
+                <div class="bl" style="background:#EEF8EE;"><span class="ico">🚶‍♀️</span><span class="txt"><strong>Walk outside with Yahya — 20–30 min.</strong> Pram walk around the neighbourhood. Fresh air, vitamin D, clear your head. This is your daily exercise. Non-negotiable.</span><span class="tag" style="background:#C8E6C8;color:#2A5A2A;">Exercise</span></div>
+                <div class="bl cat-home"><span class="ico">🧺</span><span class="txt">Laundry cycle on return + 5-min room reset</span><span class="tag cat-home">Home</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">4:30</div>
+              <div class="bcol">
+                <div class="bl cat-home"><span class="ico">🥘</span><span class="txt">Build tonight's dinner bowls from Friday's prepped base — should take 15–20 min max</span><span class="tag cat-home">Prep</span></div>
+                <div class="bl cat-baby"><span class="ico">🍠</span><span class="txt">Yahya's dinner purée — sweet potato + avocado + protein mash</span><span class="tag cat-baby">Baby food</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">5:00</div>
+              <div class="bcol">
+                <div class="bl cat-self"><span class="ico">✨</span><span class="txt">Get fresh — quick refresh, your nicest outfit, light scent. Ready before he walks in. This is your daily ritual.</span><span class="tag cat-self">Self</span></div>
+                <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Maghrib prayer</span><span class="tag cat-prayer">Prayer</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">6:00</div>
+              <div class="bcol">
+                <div class="bl cat-family"><span class="ico">🤍</span><span class="txt">Husband arrives — sit down together, dinner at the table, no phones</span><span class="tag cat-family">Family</span></div>
+                <div class="mblock">
+                  <div class="mtitle">🍽 Dinner — Replenishing Bowl (you + husband)</div>
+                  <div class="mitems">
+                    <strong>Base:</strong> Brown rice or sweet potato · roasted broccoli + courgette + peppers<br>
+                    <strong>Mon/Wed/Fri:</strong> Grilled salmon + tahini sauce (omega-3 + DHA — critical for your milk)<br>
+                    <strong>Tue/Thu:</strong> Lamb or beef stew + lentils (haem iron = best absorption)<br>
+                    <strong>Sat/Sun:</strong> Baked chicken thighs + garlic yogurt + tabbouleh<br>
+                    <strong>Drink tonight:</strong> Warm turmeric golden milk before bed
+                  </div>
+                  <div class="mwhy">↳ Fatty fish 3× per week replenishes DHA overnight — it passes directly into your milk and builds Yahya's brain. Non-negotiable.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">7:00</div>
+              <div class="bcol">
+                <div class="bl cat-baby"><span class="ico">🛁</span><span class="txt">Yahya's bedtime routine — bath → massage → feed → song → dark room by 7:30pm</span><span class="tag cat-baby">Baby</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">7:45</div>
+              <div class="bcol">
+                <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #5 — Final Session</strong> · target 160ml · after Yahya is settled for the night</span><span class="tag cat-pump">Pump 5/5</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">8:15</div>
+              <div class="bcol">
+                <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Isha prayer · Quran reading (even 1 page — consistency always wins)</span><span class="tag cat-prayer">Prayer</span></div>
+                <div class="bl cat-family"><span class="ico">📞</span><span class="txt">Weekly call — Mum & Dad (every Thursday evening, block it in your calendar)</span><span class="tag cat-family">Family</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">8:45</div>
+              <div class="bcol">
+                <div class="bl cat-self"><span class="ico">🛁</span><span class="txt">Your full bath or shower · double cleanse · body lotion · wind-down deliberately</span><span class="tag cat-self">Self</span></div>
+              </div>
+            </div>
+
+            <div class="trow">
+              <div class="tcol">9:30</div>
+              <div class="bcol">
+                <div class="bl cat-self"><span class="ico">🌙</span><span class="txt">In bed · warm turmeric golden milk · phone face-down · breathe slowly</span><span class="tag cat-self">Wind down</span></div>
+              </div>
+            </div>
+
+            <div class="trow sleep-row">
+              <div class="tcol">10:00</div>
+              <div class="bcol">
+                <div class="bl" style="background:#EDE0F8;"><span class="ico">😴</span><span class="txt" style="font-weight:600;color:var(--plum);">LIGHTS OUT · Sleep · This is sacred and non-negotiable.</span><span class="tag" style="background:#D0B8F0;color:var(--plum);">Sacred</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /early -->
+
+        <!-- ═══ LATE SHIFT 7–2 ═══ -->
+        <div id="sched-late" class="spanel">
+          <div class="sched-body">
+
+            <div class="trow"><div class="tcol">5:00</div><div class="bcol">
+              <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Wake up · Fajr prayer · Quran</span><span class="tag cat-prayer">Prayer</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">5:25</div><div class="bcol">
+              <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #1</strong> · 160ml · vitamins with full glass of water</span><span class="tag cat-pump">Pump 1/5</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">5:55</div><div class="bcol">
+              <div class="bl cat-self"><span class="ico">🚿</span><span class="txt">Shower · skincare · get dressed</span><span class="tag cat-self">Grooming</span></div>
+              <div class="mblock">
+                <div class="mtitle">🍳 Breakfast</div>
+                <div class="mitems">Overnight oats + flaxseed + chia · 2 boiled eggs · 5–6 dates · large glass of water</div>
+                <div class="mwhy">↳ Same rule — never leave without eating. Supply starts here.</div>
+              </div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">7:00</div><div class="bcol">
+              <div class="bl cat-work"><span class="ico">💻</span><span class="txt"><strong>Office — Deep work block</strong> · focus design tasks + Claude automations</span><span class="tag cat-work">Work</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">8:00</div><div class="bcol">
+              <div class="bl cat-work"><span class="ico">🚗</span><span class="txt">Leave office · commute home to feed Yahya (~1hr)</span><span class="tag cat-work">Commute</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">9:00</div><div class="bcol">
+              <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Home · feed Yahya · cuddles</span><span class="tag cat-baby">Baby</span></div>
+              <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #2</strong> · 160ml while at home</span><span class="tag cat-pump">Pump 2/5</span></div>
+              <div class="mblock">
+                <div class="mtitle">🥤 Mid-Morning Snack</div>
+                <div class="mitems">Greek yogurt + berries + honey · OR · banana + peanut butter + fenugreek tea</div>
+                <div class="mwhy">↳ Eat within 3hrs of breakfast. Never skip.</div>
+              </div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">9:45</div><div class="bcol">
+              <div class="bl cat-work"><span class="ico">🚗</span><span class="txt">Leave home · commute back to office. Water in the car.</span><span class="tag cat-work">Commute</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">10:45</div><div class="bcol">
+              <div class="bl cat-work"><span class="ico">💻</span><span class="txt">Back at office · meetings · reviews · Figma handoffs</span><span class="tag cat-work">Work</span></div>
+              <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Dhuhr prayer</span><span class="tag cat-prayer">Prayer</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">12:30</div><div class="bcol">
+              <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #3</strong> · 160ml · recurring office calendar block</span><span class="tag cat-pump">Pump 3/5</span></div>
+              <div class="mblock">
+                <div class="mtitle">🥗 Lunch — Iron-Rich Bowl</div>
+                <div class="mitems">Quinoa or brown rice · chicken/salmon/lentils · roasted spinach + chickpeas + beetroot · tahini · vitamin C source</div>
+                <div class="mwhy">↳ Most important meal for supply and afternoon energy. Don't eat at desk — proper lunch = better afternoon.</div>
+              </div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">2:00</div><div class="bcol">
+              <div class="bl cat-work"><span class="ico">🏠</span><span class="txt">Leave office · final commute home for the day</span><span class="tag cat-work">Off</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">2:30</div><div class="bcol">
+              <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Asr prayer at home</span><span class="tag cat-prayer">Prayer</span></div>
+              <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Yahya playtime — tummy time, sensory play</span><span class="tag cat-baby">Baby</span></div>
+            </div></div>
+
+            <div class="trow nap-row"><div class="tcol">3:00</div><div class="bcol">
+              <div class="bl cat-nap"><span class="ico">😴</span><span class="txt"><strong>YAHYA AFTERNOON NAP — 3:00–4:30pm.</strong> Wind-down → dark room → white noise. Protect every day.</span><span class="tag cat-nap">Nap 3–4:30</span></div>
+              <div class="bl cat-pump"><span class="ico">🍼</span><span class="txt"><strong>Pump #4</strong> · 160ml · once he settles</span><span class="tag cat-pump">Pump 4/5</span></div>
+              <div class="bl cat-work"><span class="ico">💻</span><span class="txt">30-min focus work + quick laundry + 5-min room tidy</span><span class="tag cat-work">Work+Home</span></div>
+              <div class="mblock">
+                <div class="mtitle">🫐 Afternoon Snack</div>
+                <div class="mitems">Avocado toast + seeds · OR dates + almonds + warm fenugreek tea</div>
+                <div class="mwhy">↳ Fenugreek tea 1–2 cups daily. Make it a habit not a task.</div>
+              </div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">4:30</div><div class="bcol">
+              <div class="bl cat-baby"><span class="ico">👶</span><span class="txt">Yahya wakes — feed, then get him in the pram</span><span class="tag cat-baby">Baby</span></div>
+              <div class="bl" style="background:#EEF8EE;"><span class="ico">🚶‍♀️</span><span class="txt"><strong>Walk outside with Yahya — 20–30 min.</strong> Pram walk, fresh air, vitamin D. Your daily exercise.</span><span class="tag" style="background:#C8E6C8;color:#2A5A2A;">Exercise</span></div>
+              <div class="bl cat-home"><span class="ico">🥘</span><span class="txt">Dinner prep from prepped base + Yahya's evening food on return</span><span class="tag cat-home">Prep</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">5:00</div><div class="bcol">
+              <div class="bl cat-self"><span class="ico">✨</span><span class="txt">Freshen up · dressed · scented · ready before 6pm</span><span class="tag cat-self">Self</span></div>
+              <div class="bl cat-prayer"><span class="ico">🕌</span><span class="txt">Maghrib prayer</span><span class="tag cat-prayer">Prayer</span></div>
+            </div></div>
+
+            <div class="trow"><div class="tcol">6:00+</div><div class="bcol">
+              <div class="bl cat-family"><span class="ico">🤍</span><span class="txt">Husband home · family dinner · Yahya bed 7pm · Pump #5 at 7:45 · Isha + Quran · Bath · In bed by 10pm</span><span class="tag cat-family">Evening</span></div>
+              <div class="mblock">
+                <div class="mtitle">🍽 Dinner</div>
+                <div class="mitems"><strong>Mon/Wed/Fri:</strong> Salmon + sweet potato + broccoli · <strong>Tue/Thu:</strong> Lamb/beef stew + lentils + rice · <strong>Sat/Sun:</strong> Chicken + garlic yogurt + tabbouleh</div>
+                <div class="mwhy">↳ Warm turmeric golden milk before bed — anti-inflammatory + supports deep sleep recovery</div>
+              </div>
+            </div></div>
+
+          </div>
+        </div><!-- /late -->
+
+      </div><!-- /card -->
+
+      <!-- WEEKLY OVERVIEW -->
+      <div class="card" style="margin-top:20px;">
+        <div class="card-header">
+          <div class="cdot" style="background:var(--gold)"></div>
+          <h2>Weekly Routines at a Glance</h2>
+        </div>
+        <div class="weekly-grid">
+          <div class="wblock"><h4>Laundry</h4><div>👶 Yahya: <strong>Mon + Thu</strong><br>👗 Yours + husband: <strong>Tue + Sat</strong><br>🛏 Bedsheets: <strong>Saturday</strong></div></div>
+          <div class="wblock"><h4>Hair & Grooming</h4><div>🧖 Hair wash: <strong>Sun + Wed</strong><br>💆 Deep mask: <strong>Sunday</strong><br>🌹 Face mask: <strong>Friday</strong><br>🛁 Evening bath: <strong>daily 8:45pm</strong></div></div>
+          <div class="wblock"><h4>Meal Prep</h4><div>🥘 Big prep (grains + proteins): <strong>Friday eve</strong><br>🧒 Yahya batch cook: <strong>Sun + Wed</strong><br>🛒 Grocery order online: <strong>Thursday</strong></div></div>
+          <div class="wblock"><h4>Family & Spirit</h4><div>📞 Mum & Dad: <strong>Thursday eve</strong><br>💛 Sadaqah: <strong>every Friday</strong><br>🤍 Date night: <strong>Saturday</strong></div></div>
+          <div class="wblock"><h4>Room & Home</h4><div>🌿 Daily 5-min tidy: after Yahya's nap<br>🧹 Deep clean: <strong>Saturday morning</strong><br>🛏 Make bed: every morning before leaving<br>🕯 Room freshened: daily by 5pm</div></div>
+          <div class="wblock"><h4>Yahya — 6 Months</h4><div>🥣 Breakfast ~8am: oat purée + banana + iron cereal<br>🥘 Lunch ~12pm: lentils + veg purée + chicken<br>🍠 Dinner ~5:30pm: sweet potato + avocado + meat</div></div>
+        </div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- ═══ RIGHT COLUMN ═══ -->
+    <div class="right-col">
+
+      <!-- PUMP TRACKER -->
+      <div class="card">
+        <div class="card-header">
+          <div class="cdot" style="background:var(--dusty-rose)"></div>
+          <h2>Pump Tracker</h2>
+        </div>
+        <div class="pump-grid">
+          <div class="psess" onclick="togglePump(this)">
+            <div class="ps-n">Session 1</div><div class="ps-t">4:45 AM</div>
+            <div class="ps-m">Before leaving</div><div class="ps-ck">✓</div>
+          </div>
+          <div class="psess" onclick="togglePump(this)">
+            <div class="ps-n">Session 2</div><div class="ps-t">9:00 AM</div>
+            <div class="ps-m">At home visit</div><div class="ps-ck">✓</div>
+          </div>
+          <div class="psess" onclick="togglePump(this)">
+            <div class="ps-n">Session 3</div><div class="ps-t">12:00 PM</div>
+            <div class="ps-m">Office break</div><div class="ps-ck">✓</div>
+          </div>
+          <div class="psess" onclick="togglePump(this)">
+            <div class="ps-n">Session 4</div><div class="ps-t">2:00 PM</div>
+            <div class="ps-m">Yahya's nap</div><div class="ps-ck">✓</div>
+          </div>
+          <div class="psess" style="grid-column:1/-1" onclick="togglePump(this)">
+            <div class="ps-n">Session 5 — Final</div><div class="ps-t">7:45 PM</div>
+            <div class="ps-m">After Yahya settles for the night</div><div class="ps-ck">✓</div>
+          </div>
+        </div>
+        <div class="pump-total">
+          <span>Daily total</span>
+          <strong id="pump-display">0ml / 800ml</strong>
+        </div>
+      </div>
+
+      <!-- DAILY HABITS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="cdot" style="background:var(--sage)"></div>
+          <h2>Daily Non-Negotiables</h2>
+        </div>
+        <div class="habits-body">
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🕌</span><span class="htxt">5 prayers completed</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">📖</span><span class="htxt">Quran reading</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">💊</span><span class="htxt">Vitamins taken</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">💧</span><span class="htxt">3L water consumed</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🥗</span><span class="htxt">3 meals + 2 snacks eaten</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🍵</span><span class="htxt">Fenugreek tea (1–2 cups)</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">👶</span><span class="htxt">Quality time with Yahya</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🚶‍♀️</span><span class="htxt">Walk outside with Yahya (20–30 min)</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🌿</span><span class="htxt">Room tidied</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">✨</span><span class="htxt">Fresh + dressed by 5pm</span></div>
+          <div class="habit" onclick="toggleHabit(this)"><div class="hck">✓</div><span class="hico">🌙</span><span class="htxt">In bed by 10pm</span></div>
+        </div>
+      </div>
+
+      <!-- MILK SUPPLY NUTRITION -->
+      <div class="card">
+        <div class="card-header">
+          <div class="cdot" style="background:var(--gold)"></div>
+          <h2>Milk Supply Nutrition</h2>
+        </div>
+        <div class="supply-box">
+          <div class="sday">
+            <h4>🍽 Eat Every Single Day</h4>
+            <div class="ml">→ <span>Oats</span> every morning — #1 galactagogue</div>
+            <div class="ml">→ <span>5–7 dates</span> daily — iron + fast energy</div>
+            <div class="ml">→ <span>Fenugreek tea</span> 1–2 cups — boosts prolactin</div>
+            <div class="ml">→ <span>Flaxseed + chia</span> in oats — omega-3 + DHA</div>
+            <div class="ml">→ <span>Dark leafy greens</span> — spinach, rocket, kale</div>
+            <div class="ml">→ <span>Lentils + chickpeas</span> — plant iron</div>
+            <div class="ml">→ <span>Walnuts + pumpkin seeds</span> — healthy fats</div>
+            <div class="mw">Always pair iron foods with vitamin C for 3× better absorption</div>
+          </div>
+          <div class="sday">
+            <h4>🐟 Weekly Protein Rotation</h4>
+            <div class="ml">→ <span>Salmon or sardines</span> — 3× per week (DHA for baby brain)</div>
+            <div class="ml">→ <span>Beef or lamb</span> — 2× per week (haem iron, best absorbed)</div>
+            <div class="ml">→ <span>Eggs</span> — every day if possible (choline + protein)</div>
+            <div class="ml">→ <span>Chicken</span> — remaining days (lean protein)</div>
+          </div>
+          <div class="sday">
+            <h4>⚡ Your Energy Keys</h4>
+            <div class="ml">→ Eat <span>every 3–4 hours</span> without exception</div>
+            <div class="ml">→ <span>Never skip breakfast</span> — supply drops within hours</div>
+            <div class="ml">→ Complex carbs for steady fuel (oats, quinoa, sweet potato)</div>
+            <div class="ml">→ <span>Turmeric golden milk</span> at night = recovery + deep sleep</div>
+            <div class="ml">→ <span>3L water minimum</span> — dehydration = fatigue + lower supply</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAUDE AUTOMATIONS -->
+      <div class="auto-tip">
+        <h4>⚡ Claude Work Automations</h4>
+        <ul>
+          <li>Auto-generate design annotations in Figma</li>
+          <li>Draft Confluence / Jira updates from notes</li>
+          <li>Write component specs from screenshots</li>
+          <li>Weekly status email drafts (30 sec)</li>
+          <li>Summarise feedback into action items</li>
+          <li>Generate UX copy variations instantly</li>
+        </ul>
+      </div>
+
+    </div><!-- /right -->
+  </div><!-- /main-grid -->
+
+  <!-- ═══ YAHYA MEAL PLAN ═══ -->
+  <div class="yahya-section">
+    <div class="card">
+      <div class="card-header">
+        <div class="cdot" style="background:var(--sage)"></div>
+        <h2>Yahya's Weekly Meal Plan — 6 Months</h2>
+        <span style="margin-left:auto;font-size:.72rem;color:var(--soft-text);font-style:italic;">Breast milk remains primary nutrition · solids are complementary</span>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="yahya-intro">
+        <div class="yinfo">
+          <div class="yinfo-label">Meal Portions</div>
+          <div class="yinfo-value">1–4 tbsp</div>
+          <div class="yinfo-sub">Start 1 tsp · build slowly over weeks</div>
+        </div>
+        <div class="yinfo">
+          <div class="yinfo-label">New Food Rule</div>
+          <div class="yinfo-value">3-day wait</div>
+          <div class="yinfo-sub">Introduce one new food every 3 days to watch for allergies</div>
+        </div>
+        <div class="yinfo">
+          <div class="yinfo-label">Texture at 6 months</div>
+          <div class="yinfo-value">Smooth purée</div>
+          <div class="yinfo-sub">Thin with breast milk · no lumps yet · spoon-fed</div>
+        </div>
+      </div>
+
+      <!-- 7-day meal grid -->
+      <div style="overflow-x:auto;">
+        <div class="week-meal-grid" style="min-width:700px;">
+
+          <!-- Headers -->
+          <div class="wm-header-col">Meal</div>
+          <div class="wm-day-header"><div class="wm-day-name">Sun</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Mon</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Tue</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Wed</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Thu</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Fri</div></div>
+          <div class="wm-day-header"><div class="wm-day-name">Sat</div></div>
+
+          <!-- BREAKFAST ROW -->
+          <div class="wm-meal-label wm-breakfast">
+            <span class="wm-meal-icon">🥣</span>
+            <span class="wm-meal-name">Breakfast</span>
+            <span class="wm-meal-time">~8:00 am</span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Oat + Banana</span>
+            <span class="wm-detail">Baby oats thinned with breast milk + mashed banana<br><span class="iron-badge">🌾 Iron cereal</span></span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Rice + Pear</span>
+            <span class="wm-detail">Iron-fortified rice cereal + breast milk + pear purée</span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Oat + Apple</span>
+            <span class="wm-detail">Pureed oats + stewed apple purée + breast milk</span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Cereal + Avocado</span>
+            <span class="wm-detail">Iron cereal + breast milk + smooth avocado mash</span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Oat + Apricot</span>
+            <span class="wm-detail">Baby oats + breast milk + stewed apricot purée<br><span class="iron-badge">🌾 Iron cereal</span></span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Rice + Mango</span>
+            <span class="wm-detail">Rice cereal + breast milk + ripe mango purée (vit C boost)</span>
+          </div>
+          <div class="wm-cell wm-breakfast">
+            <span class="wm-main">Oat + Pumpkin</span>
+            <span class="wm-detail">Pureed oats + breast milk + steamed pumpkin purée</span>
+          </div>
+
+          <!-- LUNCH ROW -->
+          <div class="wm-meal-label wm-lunch">
+            <span class="wm-meal-icon">🥘</span>
+            <span class="wm-meal-name">Lunch</span>
+            <span class="wm-meal-time">~12:00 pm</span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Lentil + Carrot</span>
+            <span class="wm-detail">Red lentil purée + steamed carrot + small drizzle olive oil<br><span class="iron-badge">💪 High iron</span></span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Chicken + Sweet Potato</span>
+            <span class="wm-detail">Blended chicken breast + steamed sweet potato purée<br><span class="iron-badge">💪 High iron</span></span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Lentil + Courgette</span>
+            <span class="wm-detail">Red lentil + steamed courgette + breast milk to thin<br><span class="iron-badge">💪 High iron</span></span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Beef + Carrot</span>
+            <span class="wm-detail">Finely blended beef + steamed carrot + a little cooking water<br><span class="iron-badge">💪 Haem iron</span></span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Sweet Potato + Pea</span>
+            <span class="wm-detail">Steamed sweet potato + blended peas + breast milk</span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Lentil + Spinach</span>
+            <span class="wm-detail">Red lentil + steamed spinach + tiny olive oil<br><span class="iron-badge">💪 High iron</span></span>
+          </div>
+          <div class="wm-cell wm-lunch">
+            <span class="wm-main">Chicken + Pea</span>
+            <span class="wm-detail">Blended chicken + steamed peas + sweet potato base</span>
+          </div>
+
+          <!-- DINNER ROW -->
+          <div class="wm-meal-label wm-dinner wm-row-last">
+            <span class="wm-meal-icon">🍠</span>
+            <span class="wm-meal-name">Dinner</span>
+            <span class="wm-meal-time">~5:30 pm</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Avocado + Banana</span>
+            <span class="wm-detail">Smooth avocado + mashed ripe banana — light, easy to digest</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Butternut Squash</span>
+            <span class="wm-detail">Steamed butternut squash + tiny drizzle olive oil + breast milk</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Pear + Rice</span>
+            <span class="wm-detail">Stewed pear purée + baby rice cereal — gentle on tummy</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Courgette + Potato</span>
+            <span class="wm-detail">Steamed courgette + mashed potato + breast milk to thin</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Carrot + Parsnip</span>
+            <span class="wm-detail">Steamed carrot + parsnip purée — naturally sweet, no added sugar</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Apple + Oat</span>
+            <span class="wm-detail">Stewed apple + baby oats + cinnamon (tiny pinch) — calming</span>
+          </div>
+          <div class="wm-cell wm-dinner wm-row-last">
+            <span class="wm-main">Pumpkin + Pea</span>
+            <span class="wm-detail">Steamed pumpkin + blended peas + breast milk — colourful, vitamin A</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tips row -->
+      <div class="yahya-tips">
+
+        <div class="ytip green">
+          <h4>✅ Iron-Rich First Foods</h4>
+          <ul>
+            <li>Iron-fortified baby cereal (rice/oat) daily</li>
+            <li>Red lentil purée 3–4× per week</li>
+            <li>Blended chicken or beef 2–3× per week</li>
+            <li>Spinach + pea purée regularly</li>
+            <li>Always add vitamin C food at same meal</li>
+            <li>Breast milk is still the main iron source</li>
+          </ul>
+        </div>
+
+        <div class="ytip amber">
+          <h4>🔶 Batch Cook Tips</h4>
+          <ul>
+            <li>Cook Sunday + Wednesday (2 batches/week)</li>
+            <li>Make 7–10 ice cube portions per recipe</li>
+            <li>Freeze in labelled silicone trays</li>
+            <li>Thaw overnight in fridge, warm in bowl</li>
+            <li>Never refreeze once thawed</li>
+            <li>Use within 2 days once opened from freezer</li>
+          </ul>
+        </div>
+
+        <div class="ytip red">
+          <h4>🚫 Foods to Avoid at 6 Months</h4>
+          <ul>
+            <li>Honey — risk of botulism under 12 months</li>
+            <li>Whole cow's milk as drink (cooking OK)</li>
+            <li>Added salt or sugar in any form</li>
+            <li>Whole nuts — choking hazard</li>
+            <li>Shellfish, raw fish, shark/swordfish</li>
+            <li>Low-fat or diet products</li>
+          </ul>
+        </div>
+
+        <div class="ytip blue">
+          <h4>📏 Portion & Progress Guide</h4>
+          <ul>
+            <li>Week 1–2: 1–2 tsp per meal, once a day</li>
+            <li>Week 3–4: 1–2 tbsp, twice a day</li>
+            <li>Month 2: 2–4 tbsp, three times a day</li>
+            <li>Texture: smooth purée → mashed → soft lumps</li>
+            <li>Introduce one new food every 3 days</li>
+            <li>Stop if rash, swelling, or vomiting → see doctor</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">"You are building a life, a career, and a person — all at the same time. Trust the rhythm." 🌙</div>
+</div>
+
+<script>
+const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAYS_S = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+const now   = new Date();
+const today = now.getDay();
+
+document.getElementById('hdr-day').textContent   = DAYS[today];
+document.getElementById('hdr-num').textContent   = now.getDate();
+document.getElementById('hdr-month').textContent = MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+
+function getWeekDates(d) {
+  const sun = new Date(d); sun.setDate(d.getDate() - d.getDay());
+  return Array.from({length:7},(_,i)=>{ const x=new Date(sun); x.setDate(sun.getDate()+i); return x; });
+}
+const weekDates = getWeekDates(now);
+
+const SPECIALS = {
+  0:[{l:'Hair Wash',c:'sp-hair',i:'🧖'},{l:'Yahya Batch Cook',c:'sp-food',i:'🍲'},{l:'Weekly Plan',c:'sp-self',i:'📋'},{l:'Deep Hair Mask',c:'sp-hair',i:'💆'}],
+  1:[{l:'Yahya Laundry',c:'sp-laundry',i:'🧺'},{l:'Fresh Week Start',c:'sp-self',i:'🌱'}],
+  2:[{l:'Your Laundry',c:'sp-laundry',i:'🧺'},{l:"Husband's Laundry",c:'sp-laundry',i:'👔'}],
+  3:[{l:'Hair Wash',c:'sp-hair',i:'🧖'},{l:'Yahya Laundry',c:'sp-laundry',i:'🧺'}],
+  4:[{l:'Grocery Order',c:'sp-food',i:'🛒'},{l:'Call Mum & Dad',c:'sp-family',i:'📞'}],
+  5:[{l:'Sadaqah 💛',c:'sp-charity',i:'💛'},{l:"Jumu'ah",c:'sp-prayer',i:'🕌'},{l:'Big Meal Prep',c:'sp-food',i:'🥘'},{l:'Face Mask',c:'sp-self',i:'🌹'}],
+  6:[{l:'Deep Room Clean',c:'sp-laundry',i:'🧹'},{l:'Bedsheets',c:'sp-laundry',i:'🛏'},{l:'Date Night',c:'sp-family',i:'🤍'}]
+};
+const PIPC = {'sp-hair':'#C9A0DC','sp-laundry':'#8AB4E0','sp-food':'#E8A87C','sp-family':'#F0A0C8','sp-charity':'#7DC88A','sp-prayer':'#E8C86A','sp-self':'#E08AB4'};
+
+let selDay = today;
+
+function renderWeek() {
+  const strip = document.getElementById('week-strip');
+  strip.innerHTML = '';
+  weekDates.forEach((d) => {
+    const di = d.getDay();
+    const specs = SPECIALS[di] || [];
+    const isToday = d.getDate()===now.getDate() && d.getMonth()===now.getMonth();
+    const pill = document.createElement('div');
+    pill.className = 'day-pill' + (di===selDay?' active':'') + (isToday?' todaymark':'');
+    const dots = specs.slice(0,3).map(s=>`<div class="dpip" style="background:${PIPC[s.c]||'#ccc'}"></div>`).join('');
+    pill.innerHTML = `<div class="dp-name">${DAYS_S[di]}</div><div class="dp-num">${d.getDate()}</div><div class="dp-dots">${dots}</div>`;
+    pill.onclick = () => { selDay=di; renderWeek(); renderBanner(); };
+    strip.appendChild(pill);
+  });
+}
+
+function renderBanner() {
+  const banner = document.getElementById('day-banner');
+  const specs  = SPECIALS[selDay] || [];
+  const name   = DAYS[selDay];
+  if (!specs.length) {
+    banner.innerHTML = `<span class="banner-title">${name}</span><span style="font-size:.8rem;color:var(--soft-text)">Regular day — stick to the rhythm 🌿</span>`;
+    return;
+  }
+  banner.innerHTML = `<span class="banner-title">${name} extras:</span>` + specs.map(s=>`<span class="spill ${s.c}">${s.i} ${s.l}</span>`).join('');
+}
+
+renderWeek(); renderBanner();
+
+function showSched(id, btn) {
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sched-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function togglePump(el) {
+  el.classList.toggle('done');
+  const n = document.querySelectorAll('.psess.done').length;
+  document.getElementById('pump-display').textContent = (n*160)+'ml / 800ml';
+}
+
+function toggleHabit(el) { el.classList.toggle('done'); }
+</script>
+</body>
+</html>
